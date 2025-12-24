@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10th Grade History - Syllabus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding-bottom: 80px; /* Space for footer */
+        }
+
+        /* Sticky Search Bar */
+        .search-container {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #001f3f 0%, #003d7a 100%);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .search-header {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-title {
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            border-color: #ffed4e;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* No Results Message */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .no-results h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #001f3f;
+        }
+
+        /* Accordion Styles */
+        .accordion-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.hidden {
+            display: none;
+        }
+
+        .accordion-header {
+            background: linear-gradient(135deg, #001f3f 0%, #003d7a 100%);
+            color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            user-select: none;
+            min-height: 70px;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #003d7a 0%, #004a8f 100%);
+        }
+
+        .accordion-header:active {
+            transform: scale(0.98);
+        }
+
+        .accordion-title {
+            font-size: 20px;
+            font-weight: 600;
+            flex: 1;
+            color: #ffd700;
+        }
+
+        .accordion-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+            color: #ffd700;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            background: white;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        .accordion-body {
+            padding: 30px 25px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .accordion-body h3 {
+            color: #001f3f;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ffd700;
+            padding-left: 12px;
+        }
+
+        .accordion-body h3:first-child {
+            margin-top: 0;
+        }
+
+        .accordion-body p {
+            margin-bottom: 15px;
+        }
+
+        .accordion-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .accordion-body li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .accordion-body strong {
+            color: #001f3f;
+        }
+
+        /* Highlight matched text */
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Fixed Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #001f3f 0%, #003d7a 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+
+        .footer-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 15px 25px;
+            background-color: #ffd700;
+            color: #001f3f;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .footer-btn:hover {
+            background-color: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .footer-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .search-title {
+                font-size: 20px;
+            }
+
+            .search-bar {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+
+            .accordion-header {
+                padding: 18px 20px;
+                min-height: 65px;
+            }
+
+            .accordion-title {
+                font-size: 18px;
+            }
+
+            .accordion-body {
+                padding: 25px 20px;
+            }
+
+            .footer {
+                flex-direction: column;
+                padding: 12px 15px;
+                gap: 10px;
+            }
+
+            .footer-btn {
+                max-width: 100%;
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-title {
+                font-size: 18px;
+            }
+
+            .accordion-title {
+                font-size: 16px;
+            }
+
+            .accordion-body {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Search Bar -->
+    <div class="search-container">
+        <div class="search-header">
+            <h1 class="search-title">📚 10th Grade History - Late Work Policy</h1>
+            <input 
+                type="text" 
+                class="search-bar" 
+                id="searchInput" 
+                placeholder="🔍 Search syllabus... (e.g., 'late work', 'extensions', 'tests')"
+                autocomplete="off">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults">
+            <div class="no-results-icon">🔍</div>
+            <h2>No results found</h2>
+            <p>Try searching for different keywords like "late", "extensions", or "tests"</p>
+        </div>
+
+        <!-- Accordion Items -->
+        <div class="accordion-item" data-keywords="overview introduction policy late work missing assignments habits responsibility">
+            <div class="accordion-header">
+                <h2 class="accordion-title">📋 Overview</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>To help you build strong study habits and keep our learning on track, this classroom follows a consistent and fair late-work policy. Life happens, and communication is always welcome—but responsibility matters too.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="due dates deadlines submission digital work platform start class time">
+            <div class="accordion-header">
+                <h2 class="accordion-title">📅 Due Dates</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>All assignments are due at the <strong>start of class</strong> on the date listed. Digital work must be submitted before the posted time on the platform we use.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="late work policy daily assignments homework classwork deduction days major assessments projects essays dbq presentations tests quizzes percent zero three five 10 5">
+            <div class="accordion-header">
+                <h2 class="accordion-title">⏰ Standard Late Work Policy</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <h3>1. Daily Assignments (e.g., classwork, short homework)</h3>
+                    <ul>
+                        <li>Accepted up to <strong>3 days late</strong></li>
+                        <li><strong>10% deduction per day</strong></li>
+                        <li>After 3 days, the assignment becomes 0%, but you may still be required to complete it for learning purposes.</li>
+                    </ul>
+
+                    <h3>2. Major Assessments (projects, essays, DBQs, presentations)</h3>
+                    <ul>
+                        <li>Accepted up to <strong>5 days late</strong></li>
+                        <li>First day late: <strong>10% deduction</strong></li>
+                        <li>Each additional day late: <strong>5% deduction</strong></li>
+                        <li>After 5 days, the assignment is no longer accepted unless you have communicated with me in advance.</li>
+                    </ul>
+
+                    <h3>3. Tests & Quizzes</h3>
+                    <ul>
+                        <li>Must be completed within <strong>3 days of returning to class</strong> (if absent).</li>
+                        <li>If you are present on test day and choose not to take the test, it counts as a zero until made up.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="extensions granted illness family emergencies school approved absences documented circumstances request before due date communication">
+            <div class="accordion-header">
+                <h2 class="accordion-title">🤝 Extensions</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Extensions may be granted for:</p>
+                    <ul>
+                        <li>Illness</li>
+                        <li>Family emergencies</li>
+                        <li>School-approved absences</li>
+                        <li>Documented circumstances affecting your ability to complete work</li>
+                    </ul>
+                    <p><strong>Important:</strong> You must request an extension <strong>before the due date</strong> whenever possible. Communication goes a long way.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="missing work progress report academic catch up time study hall tutoring after class cutoff dates grade retroactively">
+            <div class="accordion-header">
+                <h2 class="accordion-title">📊 Missing Work at Progress Report Time</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>If you have missing work at any reporting period:</p>
+                    <ul>
+                        <li>You may be assigned <strong>Academic Catch-Up Time</strong> (study hall, tutoring, or after class) to complete assignments.</li>
+                        <li>Work submitted after the cutoff dates established by the school cannot raise a grade retroactively.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="why policy exists history builds lesson practice skills class discussions prepare units assessments habits senior school beyond support success">
+            <div class="accordion-header">
+                <h2 class="accordion-title">💡 Why This Policy Exists</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>History builds, lesson by lesson. Completing work on time helps you:</p>
+                    <ul>
+                        <li>Practice essential skills</li>
+                        <li>Stay in step with class discussions</li>
+                        <li>Prepare for major units and assessments</li>
+                        <li>Build habits that will serve you in senior school and beyond</li>
+                    </ul>
+                    <p><strong>My goal is always to support your success—not punish you.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-keywords="communication matters struggling overwhelmed stuck unsure talk early help problem solve last minute issue support">
+            <div class="accordion-header">
+                <h2 class="accordion-title">💬 Communication Matters</h2>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>If you're <strong>struggling, overwhelmed, stuck, or unsure</strong>, talk to me early. I'm here to help, and we can problem-solve before it becomes a last-minute issue.</p>
+                    <p style="margin-top: 20px; padding: 15px; background-color: #fff3cd; border-left: 4px solid #ffd700; border-radius: 5px;">
+                        <strong>Remember:</strong> Open communication is the key to success. Don't hesitate to reach out!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Footer -->
+    <div class="footer">
+        <a href="mailto:teacher@gmail.com?subject=10th%20Grade%20History%20Question" class="footer-btn">
+            📧 Email Teacher
+        </a>
+        <a href="https://classroom.google.com" target="_blank" rel="noopener noreferrer" class="footer-btn">
+            🏫 Class LMS
+        </a>
+    </div>
+
+    <script>
+        // Accordion functionality
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                const wasActive = item.classList.contains('active');
+                
+                // Close all accordion items
+                document.querySelectorAll('.accordion-item').forEach(acc => {
+                    acc.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!wasActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let hasResults = false;
+
+            accordionItems.forEach(item => {
+                const keywords = item.getAttribute('data-keywords').toLowerCase();
+                const title = item.querySelector('.accordion-title').textContent.toLowerCase();
+                const content = item.querySelector('.accordion-body').textContent.toLowerCase();
+                
+                // Check if search term matches keywords, title, or content
+                if (searchTerm === '' || 
+                    keywords.includes(searchTerm) || 
+                    title.includes(searchTerm) || 
+                    content.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                    hasResults = true;
+                    
+                    // Auto-expand matching items if searching
+                    if (searchTerm !== '') {
+                        item.classList.add('active');
+                    }
+                } else {
+                    item.classList.add('hidden');
+                    item.classList.remove('active');
+                }
+            });
+
+            // Show/hide no results message
+            if (!hasResults && searchTerm !== '') {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+            }
+        });
+
+        // Open first accordion by default
+        if (accordionItems.length > 0) {
+            accordionItems[0].classList.add('active');
+        }
+    </script>
+</body>
+</html>
